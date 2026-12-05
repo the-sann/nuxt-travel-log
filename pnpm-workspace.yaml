@@ -3,3 +3,9 @@ allowBuilds:
 minimumReleaseAgeExclude:
   - '@nuxt/icon@2.6.5'
   - '@nuxtjs/color-mode@4.2.0'
+permissions:
+  drizzle-kit:
+    skills: true
+skills:
+  dirs:
+    - .claude/skills
