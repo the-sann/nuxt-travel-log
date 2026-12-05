@@ -5,7 +5,10 @@
         </div>
         
         <div class="navbar-end">
-            <a class="btn btn-accent">Button</a>
+            <app-theme-toggle />
+            <button class="btn btn-accent">Sign In
+        <Icon name="tabler:brand-github" size="20" />
+      </button>
         </div>
     </div>
 </template>
