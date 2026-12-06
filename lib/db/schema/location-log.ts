@@ -10,6 +10,7 @@ export const locationLog = sqliteTable("locationLog", {
   endedAt: int().notNull(),
   lat:real().notNull(),
   long :real().notNull(),
+  userId: int().notNull().references(()=>location.userId),
   locationId: int().notNull().references(()=>location.id),
   createdAt: int().notNull().$default(()=>Date.now()),
   updatedAt: int().notNull().$default(()=>Date.now()).$onUpdate(() => Date.now())

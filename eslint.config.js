@@ -6,6 +6,7 @@ import withNuxt from "./.nuxt/eslint.config.mjs";
 // TODO: add tailwindcss plugin
 
 export default withNuxt(antfu({
+ 
   type: "app",
   vue: true,
   typescript: true,
@@ -40,4 +41,5 @@ export default withNuxt(antfu({
       ignore: ["README.md"],
     }],
   },
+  
 }));

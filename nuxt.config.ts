@@ -1,4 +1,4 @@
-// https://nuxt.com/docs/api/configuration/nuxt-config
+
 import tailwindcss from "@tailwindcss/vite";
 import "./lib/env"
 export default defineNuxtConfig({
@@ -13,6 +13,11 @@ export default defineNuxtConfig({
   },
   colorMode: {
     dataValue: 'theme',
+  },
+  eslint:{
+    config:{
+      standalone:false,
+    }
   }
   
 })
