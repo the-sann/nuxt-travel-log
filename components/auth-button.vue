@@ -8,8 +8,7 @@ const authStore = useAuthStore()
         <div tabindex="0" role="button" class="btn m-1">
             <div class="avatar" v-if="authStore.user.image">
                 <div class="ring-primary ring-offset-base-100 w-8 rounded-full ring-2 ring-offset-2">
-                    <img :alt="authStore.user.name"
-                        :src="authStore.user.image" />
+                    <img :alt="authStore.user.name" :src="authStore.user.image" />
                 </div>
             </div>
             {{ authStore.user.name }}
@@ -18,9 +17,9 @@ const authStore = useAuthStore()
             <li>
                 <NuxtLink to="/sign-out">
                     <Icon name="tabler:logout" size="20" />
-                Sign Out
-            </NuxtLink>
-                </li>
+                    Sign Out
+                </NuxtLink>
+            </li>
         </ul>
     </div>
     <button v-else :disabled="authStore.loading" class="btn btn-accent" @click="authStore.signIn">
