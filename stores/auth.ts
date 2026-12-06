@@ -2,11 +2,16 @@ import { createAuthClient } from "better-auth/vue"
 const authClient = createAuthClient()
 
 
-export const useAuthStore = defineStore('authStore',  () => {
-    const session  = authClient.useSession();
+export const useAuthStore = defineStore('authStore', () => {
+    const session = ref<Awaited<ReturnType<typeof authClient.useSession>> | null>(null)
+    async function init(){
+        const data  = await authClient.useSession(useFetch);
+        session.value = data
+    }
+
     
     const user = computed(() => session.value.data?.user ?? null)
-    const loading = computed(() => session.value.isPending || session.value.isRefetching);
+    const loading = computed(() => session.value?.isPending);
 
     async function signIn() {
        
@@ -22,6 +27,7 @@ export const useAuthStore = defineStore('authStore',  () => {
         navigateTo("/")
     }
     return {
+        init,
         loading,
         signOut,
         user,
