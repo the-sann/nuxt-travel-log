@@ -7,3 +7,4 @@ export const db = drizzle({
     ...(env.TURSO_AUTH_TOKEN ? { authToken: env.TURSO_AUTH_TOKEN } : {}),
   },
 })
+export default db;

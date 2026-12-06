@@ -4,19 +4,20 @@
   "private": true,
   "scripts": {
     "build": "nuxt build",
-    "dev": "concurrently \"pnpm run dev:db\" \"nuxt dev\"",
-    "dev:db": "turso dev --db-file local.db",
+    "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
+    "@better-auth/drizzle-adapter": "^1.7.29",
     "@libsql/client": "^0.18.0",
     "@nuxt/eslint": "1.17.0",
     "@nuxt/icon": "2.6.5",
     "@nuxtjs/color-mode": "4.2.0",
     "@tailwindcss/vite": "^4.3.5",
     "@tursodatabase/database": "^0.8.4",
+    "better-auth": "^1.7.29",
     "concurrently": "^10.1.0",
     "drizzle-orm": "1.0.0-rc.6",
     "nuxt": "^4.7.1",
