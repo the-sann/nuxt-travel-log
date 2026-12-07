@@ -1,4 +1,4 @@
-import { int, real, snakeCase, text } from "drizzle-orm/sqlite-core";
+import { int, real, snakeCase, text, unique } from "drizzle-orm/sqlite-core";
 import { createInsertSchema } from "drizzle-orm/zod";
 import z from "zod";
 
@@ -14,7 +14,9 @@ export const location = snakeCase.table("location", {
   userId: int().notNull().references(() => user.id, { onDelete: "cascade" }),
   createdAt: int().notNull().$default(() => Date.now()),
   updatedAt: int().notNull().$default(() => Date.now()).$onUpdate(() => Date.now()),
-});
+}, t => [
+  unique().on(t.name, t.userId),
+]);
 
 export const InsertLocation = createInsertSchema(location, {
   name: field => field.min(1).max(100),

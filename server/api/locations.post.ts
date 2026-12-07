@@ -1,5 +1,13 @@
+import type { DrizzleError } from "drizzle-orm";
+
+import { and, eq } from "drizzle-orm";
+import { customAlphabet } from "nanoid";
+import slugify from "slug";
+
 import db from "~/lib/db";
 import { InsertLocation, location } from "~/lib/db/schema";
+
+const nanoid = customAlphabet("1234567890abcdefghijklmnopqrstuvwxyz", 5);
 
 export default defineEventHandler(async (event) => {
   if (!event.context.user) {
@@ -17,17 +25,49 @@ export default defineEventHandler(async (event) => {
       return errors;
     }, {} as Record<string, string>);
     return sendError(event, createError({
-      statusCode: 442,
+      statusCode: 422,
       statusMessage,
       data,
     }));
   }
 
-  const [created] = await db.insert(location).values({
-    ...result.data,
-    slug: result.data.name.replaceAll(" ", "-").toLocaleLowerCase(),
-    userId: event.context.user.id,
-  }).returning();
+  const existingLocation = await db.select().from(location).where(and(eq(location.name, result.data.name), eq(location.userId, event.context.user.id)));
 
-  return created;
+  if (existingLocation) {
+    return sendError(event, createError({
+      statusCode: 409,
+      statusMessage: "A location on that name already exist",
+
+    }));
+  }
+
+  let slug = slugify(result.data.name);
+  let [existing] = await db.select().from(location).where(eq(location.slug, slug));
+  while (existing) {
+    const id = nanoid();
+    const idSlug = `${slug}-${id}`;
+    [existing] = await db.select().from(location).where(eq(location.slug, idSlug)).limit(1);
+    if (!existing) {
+      slug = idSlug;
+    }
+  }
+
+  try {
+    const [created] = await db.insert(location).values({
+      ...result.data,
+      slug,
+      userId: event.context.user.id,
+    }).returning();
+    return created;
+  }
+  catch (e) {
+    const error = e as DrizzleError;
+    if (error.message?.includes("UNIQUE constraint failed: location.slug")) {
+      return sendError(event, createError({
+        statusCode: 409,
+        statusMessage: "Slug must be unique",
+      }));
+    }
+    throw error;
+  }
 });
