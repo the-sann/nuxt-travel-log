@@ -6,7 +6,7 @@ import withNuxt from "./.nuxt/eslint.config.mjs";
 // TODO: add tailwindcss plugin
 
 export default withNuxt(antfu({
- 
+
   type: "app",
   vue: true,
   typescript: true,
@@ -19,27 +19,38 @@ export default withNuxt(antfu({
   ignores: [".pnpm-store/**", "**/migrations/*"],
 }, {
   rules: {
-    "vue/max-attributes-per-line": ["error", {
-      singleline: {
-        max: 2,
+    "vue/max-attributes-per-line": [
+      "error",
+      {
+        singleline: {
+          max: 2,
+        },
+        multiline: {
+          max: 1,
+        },
       },
-      multiline: {
-        max: 1,
-      },
-    }],
+    ],
     "ts/no-redeclare": "off",
     "ts/consistent-type-definitions": ["error", "type"],
     "no-console": ["warn"],
     "antfu/no-top-level-await": ["off"],
     "node/prefer-global/process": ["off"],
     "node/no-process-env": ["error"],
-    "perfectionist/sort-imports": ["error", {
-      tsconfigRootDir: ".",
-    }],
-    "unicorn/filename-case": ["error", {
-      case: "kebabCase",
-      ignore: ["README.md"],
-    }],
+    "perfectionist/sort-imports": [
+      "error",
+      {
+        tsconfig: {
+          rootDir: ".",
+        },
+      },
+    ],
+    "unicorn/filename-case": [
+      "error",
+      {
+        case: "kebabCase",
+        ignore: ["README.md"],
+      },
+    ],
   },
-  
+
 }));

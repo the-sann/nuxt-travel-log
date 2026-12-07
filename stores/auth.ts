@@ -1,36 +1,45 @@
-import { createAuthClient } from "better-auth/vue"
-const authClient = createAuthClient()
+import { createAuthClient } from "better-auth/vue";
 
+const authClient = createAuthClient();
 
-export const useAuthStore = defineStore('authStore', () => {
-    const session = ref<Awaited<ReturnType<typeof authClient.useSession>> | null>(null)
-    async function init(){
-        const data  = await authClient.useSession(useFetch);
-        session.value = data
-    }
+export const useAuthStore = defineStore("authStore", () => {
+  const session = ref<Awaited<ReturnType<typeof authClient.useSession>> | null>(null);
+  const user = computed(() => session.value?.data?.user ?? null);
+  const loading = computed(() => session.value?.isPending);
 
-    
-    const user = computed(() => session.value.data?.user ?? null)
-    const loading = computed(() => session.value?.isPending);
-
-    async function signIn() {
-       
-        await authClient.signIn.social({
-            provider: "github",
-            callbackURL: "/dashboard",
-            errorCallbackURL: "/error"
-        })
-        
-    }
-    async function signOut() {
-        await authClient.signOut()
-        navigateTo("/")
-    }
-    return {
-        init,
-        loading,
-        signOut,
-        user,
-        signIn
-    }
-})
+  async function init() {
+    const data = await authClient.useSession(useFetch);
+    session.value = data;
+  }
+  async function signIn() {
+    const { csrf } = useCsrf();
+    const headers = new Headers();
+    headers.append("csrf-token", csrf);
+    await authClient.signIn.social({
+      provider: "github",
+      callbackURL: "/dashboard",
+      errorCallbackURL: "/error",
+      fetchOptions: {
+        headers,
+      },
+    });
+  }
+  async function signOut() {
+    const { csrf } = useCsrf();
+    const headers = new Headers();
+    headers.append("csrf-token", csrf);
+    await authClient.signOut({
+      fetchOptions: {
+        headers,
+      },
+    });
+    navigateTo("/");
+  }
+  return {
+    init,
+    loading,
+    signOut,
+    user,
+    signIn,
+  };
+});

@@ -45,4 +45,5 @@ pnpm preview
 
 
 ```
-"# nuxt-travel-log" 
+
+"# nuxt-travel-log"

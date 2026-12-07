@@ -1,12 +1,13 @@
-import { betterAuth } from "better-auth";
-import env from "./env";
-import * as schema from "./db/schema/index";
 import { drizzleAdapter } from "@better-auth/drizzle-adapter/relations-v2";
+import { betterAuth } from "better-auth";
 import { createAuthMiddleware } from "better-auth/api";
+
 import db from "./db/index";
+import * as schema from "./db/schema/index";
+import env from "./env";
 
 export const auth = betterAuth({
-    hooks: {
+  hooks: {
     after: createAuthMiddleware(async (ctx) => {
       if (ctx.path === "/get-session") {
         if (!ctx.context.session) {
@@ -19,19 +20,19 @@ export const auth = betterAuth({
       }
     }),
   },
-    database: drizzleAdapter(db, {
-        provider: "sqlite",
-        schema
-    }),
-    advanced: {
-        database:{
-            generateId:"serial",
-        }
+  database: drizzleAdapter(db, {
+    provider: "sqlite",
+    schema,
+  }),
+  advanced: {
+    database: {
+      generateId: "serial",
     },
-    socialProviders: {
-        github: {
-            clientId: env.AUTH_GITHUB_CLIENT_ID,
-            clientSecret: env.AUTH_GITHUB_CLIENT_SECRET,
-        },
+  },
+  socialProviders: {
+    github: {
+      clientId: env.AUTH_GITHUB_CLIENT_ID,
+      clientSecret: env.AUTH_GITHUB_CLIENT_SECRET,
     },
+  },
 });

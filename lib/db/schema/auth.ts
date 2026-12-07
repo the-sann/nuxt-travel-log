@@ -1,91 +1,93 @@
 import { sql } from "drizzle-orm";
 import { relations } from "drizzle-orm/_relations";
-import { sqliteTable, text, integer, index, int } from "drizzle-orm/sqlite-core";
+import { index, int, integer, snakeCase, text } from "drizzle-orm/sqlite-core";
 
-export const user = sqliteTable("user", {
+export const user = snakeCase.table("user", {
   id: int().primaryKey({ autoIncrement: true }),
-  name: text("name").notNull(),
-  email: text("email").notNull().unique(),
-  emailVerified: integer("email_verified", { mode: "boolean" })
+  name: text().notNull(),
+  email: text().notNull().unique(),
+  emailVerified: integer({ mode: "boolean" })
     .default(false)
     .notNull(),
-  image: text("image"),
-  createdAt: integer("created_at")
+  image: text(),
+  createdAt: integer()
     .default(sql`(cast(unixepoch('subsecond') * 1000 as integer))`)
     .notNull(),
-  updatedAt: integer("updated_at")
+  updatedAt: integer()
     .default(sql`(cast(unixepoch('subsecond') * 1000 as integer))`)
 
     .notNull(),
 });
 
-export const session = sqliteTable(
+export const session = snakeCase.table(
   "session",
   {
     id: int().primaryKey({ autoIncrement: true }),
-    expiresAt: integer("expires_at").notNull(),
-    token: text("token").notNull().unique(),
-    createdAt: integer("created_at")
+    expiresAt: integer().notNull(),
+    token: text().notNull().unique(),
+    createdAt: integer()
       .default(sql`(cast(unixepoch('subsecond') * 1000 as integer))`)
       .notNull(),
-    updatedAt: integer("updated_at")
+    updatedAt: integer()
 
       .notNull(),
-    ipAddress: text("ip_address"),
-    userAgent: text("user_agent"),
-    userId: int("user_id")
+    ipAddress: text(),
+    userAgent: text(),
+    userId: int()
       .notNull()
       .references(() => user.id, { onDelete: "cascade" }),
   },
-  (table) => [index("session_userId_idx").on(table.userId)],
+  table => [
+    index("session_userId_idx").on(table.userId),
+  ],
 );
 
-export const account = sqliteTable(
+export const account = snakeCase.table(
   "account",
   {
     id: int().primaryKey({ autoIncrement: true }),
-    accountId: text("account_id").notNull(),
-    providerId: text("provider_id").notNull(),
-    userId: int("user_id")
+    accountId: text().notNull(),
+    providerId: text().notNull(),
+    userId: int()
       .notNull()
       .references(() => user.id, { onDelete: "cascade" }),
-    accessToken: text("access_token"),
-    refreshToken: text("refresh_token"),
-    idToken: text("id_token"),
-    accessTokenExpiresAt: integer("access_token_expires_at", {
-      mode: "timestamp_ms",
-    }),
-    refreshTokenExpiresAt: integer("refresh_token_expires_at", {
-      mode: "timestamp_ms",
-    }),
-    scope: text("scope"),
-    password: text("password"),
-    createdAt: integer("created_at")
+    accessToken: text(),
+    refreshToken: text(),
+    idToken: text(),
+    accessTokenExpiresAt: integer(),
+    refreshTokenExpiresAt: integer(),
+    scope: text(),
+    password: text(),
+    createdAt: integer()
       .default(sql`(cast(unixepoch('subsecond') * 1000 as integer))`)
       .notNull(),
-    updatedAt: integer("updated_at")
+    updatedAt: integer()
 
       .notNull(),
   },
-  (table) => [index("account_userId_idx").on(table.userId)],
+  table => [
+    index("account_userId_idx").on(table.userId),
+  ],
 );
 
-export const verification = sqliteTable(
+export const verification = snakeCase.table(
   "verification",
   {
     id: int().primaryKey({ autoIncrement: true }),
-    identifier: text("identifier").notNull(),
-    value: text("value").notNull(),
-    expiresAt: integer("expires_at").notNull(),
-    createdAt: integer("created_at")
+    identifier: text().notNull(),
+    value: text().notNull(),
+    expiresAt: integer().notNull(),
+    createdAt: integer()
       .default(sql`(cast(unixepoch('subsecond') * 1000 as integer))`)
       .notNull(),
-    updatedAt: integer("updated_at")
+    updatedAt: integer()
       .default(sql`(cast(unixepoch('subsecond') * 1000 as integer))`)
 
       .notNull(),
   },
-  (table) => [index("verification_identifier_idx").on(table.identifier)],
+  table => [
+    index("verification_identifier_idx").on(table.identifier),
+  ],
 );
 
 export const userRelations = relations(user, ({ many }) => ({
