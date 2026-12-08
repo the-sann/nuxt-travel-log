@@ -1,3 +1,5 @@
+import type { User } from "better-auth";
+
 import { drizzleAdapter } from "@better-auth/drizzle-adapter/relations-v2";
 import { betterAuth } from "better-auth";
 import { createAuthMiddleware } from "better-auth/api";
@@ -5,6 +7,10 @@ import { createAuthMiddleware } from "better-auth/api";
 import db from "./db/index";
 import * as schema from "./db/schema/index";
 import env from "./env";
+
+export type UserWithId = Omit<User, "id"> & {
+  id: number;
+};
 
 export const auth = betterAuth({
   hooks: {
