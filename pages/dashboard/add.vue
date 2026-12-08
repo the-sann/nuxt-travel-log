@@ -33,7 +33,7 @@ const onSubmit = handleSubmit(async (values) => {
     if (error.data?.data) {
       setErrors(error.data?.data);
     }
-    submitError.value = error.statusMessage || "unknow error accured";
+    submitError.value = error.data?.statusMessage || error.statusMessage || "unknow error accured";
   }
   loading.value = false;
 });
