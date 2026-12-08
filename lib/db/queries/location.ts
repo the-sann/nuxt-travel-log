@@ -8,6 +8,10 @@ import { location } from "../schema";
 
 const nanoid = customAlphabet("1234567890abcdefghijklmnopqrstuvwxyz", 5);
 
+export async function findLocations(userId: number) {
+  return db.select().from(location).where(eq(location.userId, userId));
+}
+
 export async function findLocationByName(
   existing: InsertLocation,
   userId: number,
@@ -19,7 +23,7 @@ export async function findLocationByName(
     .limit(1);
 }
 export async function findLocationBySlug(slug: string) {
-  return db.select().from(location).where(eq(location.slug, slug));
+  return db.select().from(location).where(eq(location.slug, slug)).limit(1);
 }
 export async function findUniqueSlug(slug: string) {
   let [existing] = await findLocationBySlug(slug);
