@@ -1,10 +1,18 @@
 <script setup lang="ts">
+import { useSidebarStore } from "~/stores/sidebar";
+
 const isSidebarOpen = ref(true);
+const sidebarStore = useSidebarStore();
+const locationsStore = useLocationStore();
+const route = useRoute();
 
 onMounted(() => {
   const storedValue = localStorage.getItem("isSidebarOpen");
   if (storedValue !== null) {
     isSidebarOpen.value = storedValue === "true";
+  }
+  if (route.path !== "/dashboard") {
+    locationsStore.refresh();
   }
 });
 
@@ -46,6 +54,22 @@ function toggleSidebar() {
           icon="tabler:circle-plus-filled"
           href="/dashboard/add"
         />
+        <div v-if=" sidebarStore.loading || sidebarStore.sidebarItems.length" class="divider" />
+        <div v-if="sidebarStore.loading" class="flex w-full flex-col gap-4 p-2">
+          <div class="skeleton h-4 w-full" />
+          <div class="skeleton h-4 w-full" />
+          <div class="skeleton h-4 w-full" />
+        </div>
+        <div v-if="!sidebarStore.loading && sidebarStore.sidebarItems.length" class="flex flex-col">
+          <sidebar-button
+            v-for="item in sidebarStore.sidebarItems"
+            :key="item.id"
+            :show-label="isSidebarOpen"
+            :label="item.label"
+            :icon="item.icon"
+            :href="item.href"
+          />
+        </div>
         <div class="divider" />
         <sidebar-button
           :show-label="isSidebarOpen"

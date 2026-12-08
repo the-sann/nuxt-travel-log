@@ -12,18 +12,23 @@ const route = useRoute();
 
 <template>
   <div
-    class="tooltip-right"
+    class="tooltip-right block w-full"
     :data-tip="showLabel ? undefined : props.label"
-    :class="{ 'tooltip-open': !props.showLabel }"
+    :class="{ tooltip: !props.showLabel }"
   >
     <NuxtLink
       :class="{ 'bg-base-200': route.path === props.href, 'justify-start': props.showLabel, 'justify-center': !props.showLabel }"
-      class="flex gap-2 p-2 hover:bg-base-300 hover:cursor-pointer flex-nowrap"
+      class="flex gap-2 p-2 hover:bg-base-300 hover:cursor-pointer flex-nowrap w-full"
       :to="props.href"
     >
-      <Icon :name="props.icon" size="24" />
-      <Transition name="bounce-in">
-        <span v-if="showLabel" class="text-lg">{{ props.label }}</span>
+      <Icon
+        :key="props.icon"
+        :name="props.icon"
+        size="24"
+        class="shrink-0"
+      />
+      <Transition name="bounce">
+        <span v-if="showLabel" class="text-lg truncate">{{ props.label }}</span>
       </Transition>
     </NuxtLink>
   </div>
@@ -41,10 +46,6 @@ const route = useRoute();
 @keyframes bounce-in {
   0% {
     transform: scale(0);
-  }
-
-  50% {
-    transform: scale(1.25);
   }
 
   100% {
