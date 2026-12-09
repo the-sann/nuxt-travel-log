@@ -8,6 +8,7 @@ export const db = drizzle({
     ...(env.TURSO_AUTH_TOKEN
       ? { authToken: env.TURSO_AUTH_TOKEN }
       : {}),
+    intMode: "number",
   },
 });
 export default db;

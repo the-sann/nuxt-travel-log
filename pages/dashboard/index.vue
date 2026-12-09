@@ -24,7 +24,7 @@ onMounted(() => {
           <h3 class="text-xl">
             {{ location.name }}
           </h3>
-          <p>{{ location.description }}</p>
+          <p class="truncate">{{ location.description }}</p>
         </div>
       </div>
     </div>

@@ -5,7 +5,7 @@ export default defineEventHandler(async (event) => {
   event.context.user = session?.user;
   if (event.path.startsWith("/dashboard")) {
     if (!session?.user) {
-      throw createError({ statusCode: 401, statusMessage: "Unauthorized" });
+      await sendRedirect(event, "/", 302);
     }
   }
 });
