@@ -1,0 +1,1 @@
+export const CENTER_PHNOM_PEHNH = [104.916, 11.556];
