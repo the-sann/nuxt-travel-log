@@ -757,8 +757,11 @@
           "to-number",
           ["get", "rank"]
         ],
-        "text-field":
-          ["coalesce", ["get", "name:en"], ["get", "name:latin"], ["get", "name"]],
+        "text-field": [
+          "coalesce",
+          ["get", "name:en"],
+          ["get", "name"]
+        ],
         "text-font": ["Noto Sans Regular"],
         "text-max-width": 10,
         "text-size": [
