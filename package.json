@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@better-auth/drizzle-adapter": "^1.7.29",
+    "@indoorequal/vue-maplibre-gl": "^9.0.1",
     "@libsql/client": "^0.18.0",
     "@nuxt/eslint": "1.17.0",
     "@nuxt/icon": "2.6.5",

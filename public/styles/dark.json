@@ -757,8 +757,7 @@
           "to-number",
           ["get", "rank"]
         ],
-        "text-field":
-          ["coalesce", ["get", "name:en"], ["get", "name:latin"], ["get", "name"]],
+        "text-field": "{name}",
         "text-font": ["Noto Sans Regular"],
         "text-max-width": 10,
         "text-size": [
@@ -957,5 +956,4 @@
   "pitch": 0,
   "center": [0, 0],
   "zoom": 1
-
 }
