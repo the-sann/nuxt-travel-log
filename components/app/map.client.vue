@@ -1,4 +1,7 @@
 <script lang="ts" setup>
+import type { MglEvent } from "@indoorequal/vue-maplibre-gl";
+import type { LngLat } from "maplibre-gl";
+
 import { CENTER_PHNOM_PEHNH } from "~/lib/db/constanst";
 
 // const style = "https://tiles.openfreemap.org/styles/liberty";
@@ -13,6 +16,21 @@ const style = computed(() => colorMode.value === "dark"
 onMounted(() => {
   mapStore.init();
 });
+
+function updatedAddedPoint(location: LngLat) {
+  if (mapStore.addedPoint) {
+    mapStore.addedPoint.lat = location.lat;
+    mapStore.addedPoint.long = location.lng;
+  }
+}
+
+function onDoubleClick(mglEvent: MglEvent<"dblclick">) {
+  console.log(mglEvent);
+  if (mapStore.addedPoint) {
+    mapStore.addedPoint.lat = mglEvent.event.lngLat.lat;
+    mapStore.addedPoint.long = mglEvent.event.lngLat.lng;
+  }
+}
 </script>
 
 <template>
@@ -21,8 +39,28 @@ onMounted(() => {
     :center="CENTER_PHNOM_PEHNH"
     :zoom="zoom"
     :max-zoom="22"
+    @map:dblclick="onDoubleClick"
   >
     <MglNavigationControl />
+    <mgl-marker
+      v-if="mapStore.addedPoint"
+      draggable
+      :coordinates="[mapStore.addedPoint.long, mapStore.addedPoint.lat]"
+      @update:coordinates="updatedAddedPoint"
+    >
+      <template #marker>
+        <div
+          class="tooltip tooltip-top tooltip-open hover:cursor-pointer"
+          data-tip="Drag to your desired location"
+        >
+          <Icon
+            name="tabler:map-pin-filled"
+            size="38"
+            class="text-warning"
+          />
+        </div>
+      </template>
+    </mgl-marker>
     <mgl-marker
       v-for="point in mapStore.mapPoints"
       :key="point.id"
@@ -35,8 +73,8 @@ onMounted(() => {
             'tooltip-open': mapStore.selectedPoint === point,
           }"
           :data-tip="point.name"
-          @mouseenter="mapStore.selectPoinWithoutFlyTo(point)"
-          @mouseleave="mapStore.selectPoinWithoutFlyTo(null)"
+          @mouseenter="mapStore.selectedPoint = point"
+          @mouseleave="mapStore.selectedPoint = null"
         >
           <Icon
             name="tabler:map-pin-filled"
