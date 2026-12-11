@@ -4,6 +4,7 @@ const props = defineProps<{
   icon: string;
   href: string;
   showLabel: boolean;
+  iconColor?: "text-accent" | "text-primary" | "text-secondary";
 
 }>();
 
@@ -26,6 +27,7 @@ const route = useRoute();
         :name="props.icon"
         size="24"
         class="shrink-0"
+        :class="iconColor"
       />
       <Transition name="bounce">
         <span v-if="showLabel" class="text-lg truncate">{{ props.label }}</span>

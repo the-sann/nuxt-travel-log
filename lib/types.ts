@@ -11,6 +11,7 @@ export type LatLongItem = {
   long: number;
 };
 export type MapPoint = {
-  label: string;
+  name: string;
+  description: string | null;
   id: number;
 } & LatLongItem;
