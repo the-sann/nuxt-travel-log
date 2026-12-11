@@ -4,6 +4,7 @@ export const useMapStore = defineStore("useMapStore", () => {
   const mapPoints = ref<MapPoint[]>([]);
   const selectedPoint = ref<MapPoint | null>(null);
   const shouldFlyTo = ref(true);
+  const addedPoint = ref<MapPoint | null>(null);
   function selectPoinWithoutFlyTo(point: MapPoint | null) {
     shouldFlyTo.value = false;
     selectedPoint.value = point;
@@ -35,12 +36,14 @@ export const useMapStore = defineStore("useMapStore", () => {
       });
     });
     effect(() => {
+      if (addedPoint.value)
+        return;
       if (selectedPoint.value) {
         if (shouldFlyTo.value) {
           map.map?.flyTo({
             center: [selectedPoint.value.long, selectedPoint.value.lat],
             zoom: 18.5,
-            speed: 1.2,
+            speed: 0.8,
 
           });
         }
@@ -53,11 +56,21 @@ export const useMapStore = defineStore("useMapStore", () => {
         });
       }
     });
+    watch(addedPoint, (newValue, oldValue) => {
+      if (newValue && !oldValue) {
+        map.map?.flyTo({
+          center: [newValue.long, newValue.lat],
+          zoom: 18.5,
+          speed: 0.5,
+        });
+      }
+    }, { immediate: true });
   }
 
   return {
     init,
     mapPoints,
+    addedPoint,
     selectedPoint,
     selectPoinWithoutFlyTo,
   };
