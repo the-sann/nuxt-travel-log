@@ -44,6 +44,7 @@ function onDoubleClick(mglEvent: MglEvent<"dblclick">) {
     <MglNavigationControl />
     <mgl-marker
       v-if="mapStore.addedPoint"
+      class-name="z-50"
       draggable
       :coordinates="[mapStore.addedPoint.long, mapStore.addedPoint.lat]"
       @update:coordinates="updatedAddedPoint"

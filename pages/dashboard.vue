@@ -70,8 +70,8 @@ function toggleSidebar() {
             :icon="item.icon"
             :href="item.href"
             :icon-color="mapStore.selectedPoint === item.location ? 'text-secondary' : undefined"
-            @mouseenter="mapStore.selectPoinWithoutFlyTo(item.location ?? null)"
-            @mouseleave="mapStore.selectPoinWithoutFlyTo(null)"
+            @mouseenter="mapStore.selectedPoint = item.location || null"
+            @mouseleave="mapStore.selectedPoint = null"
           />
         </div>
         <div class="divider" />

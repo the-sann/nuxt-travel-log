@@ -4,6 +4,8 @@ import type { z } from "zod";
 
 import { toTypedSchema } from "@vee-validate/zod";
 
+import type { NoinatimResult } from "~/lib/types";
+
 import { CENTER_PHNOM_PEHNH } from "~/lib/db/constanst";
 import { InsertLocation } from "~/lib/db/schema";
 
@@ -24,7 +26,17 @@ const { handleSubmit, errors, meta, setErrors, setFieldValue, controlledValues }
     lat: (CENTER_PHNOM_PEHNH as [number, number])[1],
   },
 });
-
+function searchResultSelected(result: NoinatimResult) {
+  setFieldValue("name", result.display_name);
+  mapStore.addedPoint = {
+    id: 1,
+    name: "Added Point",
+    description: "",
+    long: Number(result.lon),
+    lat: Number(result.lat),
+    centerMap: true,
+  };
+}
 function formatNumber(value?: number) {
   if (!value) {
     return 0;
@@ -48,7 +60,7 @@ const onSubmit = handleSubmit(async (values) => {
     if (error.data?.data) {
       setErrors(error.data?.data);
     }
-    submitError.value = error.data?.statusMessage || error.statusMessage || "unknow error accured";
+    submitError.value = getFetchErrorMessage(error);
   }
   loading.value = false;
 });
@@ -116,11 +128,17 @@ onBeforeRouteLeave(() => {
           label="Description"
           :error="errors.description"
         />
-        <p>Drag the <Icon name="tabler:map-pin-filled text-warning " size="24" /> marker to your desired location</p>
-        <p>Or double click on the map</p>
         <p class="text-xs text-gray-400">
-          {{ formatNumber(controlledValues.lat) }},{{ formatNumber(controlledValues.long) }}
+          Current Coordinate: {{ formatNumber(controlledValues.lat) }},{{ formatNumber(controlledValues.long) }}
         </p>
+        <div class="mt-4">
+          <p>To set coordinate:</p>
+          <ul class="ml-4 list-disc text-sm mt-3">
+            <li>Drag the <Icon name="tabler:map-pin-filled text-warning " size="24" /> marker to your desired location</li>
+            <li>Double click on the map</li>
+            <li>Search to Coordinate</li>
+          </ul>
+        </div>
         <div class="flex justify-end gap-2 mt-4">
           <button
             :disabled="loading"
@@ -147,6 +165,8 @@ onBeforeRouteLeave(() => {
           </button>
         </div>
       </form>
+      <div class="divider" />
+      <app-place-search @result-selected="searchResultSelected" />
     </div>
   </div>
 </template>

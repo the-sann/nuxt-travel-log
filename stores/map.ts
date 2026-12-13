@@ -3,12 +3,9 @@ import type { MapPoint } from "~/lib/types";
 export const useMapStore = defineStore("useMapStore", () => {
   const mapPoints = ref<MapPoint[]>([]);
   const selectedPoint = ref<MapPoint | null>(null);
-  const shouldFlyTo = ref(true);
-  const addedPoint = ref<MapPoint | null>(null);
-  function selectPoinWithoutFlyTo(point: MapPoint | null) {
-    shouldFlyTo.value = false;
-    selectedPoint.value = point;
-  }
+
+  const addedPoint = ref<MapPoint & { centerMap?: boolean } | null>(null);
+
   async function init() {
     const { useMap } = await import ("@indoorequal/vue-maplibre-gl");
     const { LngLatBounds } = await import ("maplibre-gl");
@@ -16,7 +13,7 @@ export const useMapStore = defineStore("useMapStore", () => {
 
     let bounds: InstanceType<typeof LngLatBounds> | null = null;
     const padding = 80;
-    const maxZoom = 18.5;
+    const maxZoom = 14;
 
     effect(() => {
       const firstPoint = mapPoints.value[0];
@@ -35,33 +32,14 @@ export const useMapStore = defineStore("useMapStore", () => {
 
       });
     });
-    effect(() => {
-      if (addedPoint.value)
-        return;
-      if (selectedPoint.value) {
-        if (shouldFlyTo.value) {
-          map.map?.flyTo({
-            center: [selectedPoint.value.long, selectedPoint.value.lat],
-            zoom: 18.5,
-            speed: 0.8,
 
-          });
-        }
-        shouldFlyTo.value = true;
-      }
-      else if (bounds) {
-        map.map?.fitBounds(bounds, {
-          padding,
-          maxZoom,
-        });
-      }
-    });
     watch(addedPoint, (newValue, oldValue) => {
-      if (newValue && !oldValue) {
+      if ((newValue && !oldValue) || newValue?.centerMap) {
         map.map?.flyTo({
           center: [newValue.long, newValue.lat],
-          zoom: 18.5,
-          speed: 0.5,
+          zoom: 12,
+          speed: 0.9,
+
         });
       }
     }, { immediate: true });
@@ -72,6 +50,6 @@ export const useMapStore = defineStore("useMapStore", () => {
     mapPoints,
     addedPoint,
     selectedPoint,
-    selectPoinWithoutFlyTo,
+
   };
 });
