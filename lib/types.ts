@@ -1,3 +1,5 @@
+import type { RouteLocationRaw } from "vue-router";
+
 import type { UserWithId } from "./auth";
 
 declare module "h3" {
@@ -14,6 +16,8 @@ export type MapPoint = {
   name: string;
   description: string | null;
   id: number;
+  to?: RouteLocationRaw;
+  toLabel?: string;
 } & LatLongItem;
 export type NoinatimResult = {
   place_id: number;

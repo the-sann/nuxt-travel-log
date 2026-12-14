@@ -1,6 +1,8 @@
 import { drizzle } from "drizzle-orm/libsql";
 
 import env from "../env";
+import { relations } from "./relations";
+import * as schema from "./schema";
 
 export const db = drizzle({
   connection: {
@@ -10,5 +12,7 @@ export const db = drizzle({
       : {}),
     intMode: "number",
   },
+  relations,
 });
+
 export default db;

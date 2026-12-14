@@ -71,7 +71,7 @@ function onDoubleClick(mglEvent: MglEvent<"dblclick">) {
         <div
           class="tooltip hover:cursor-pointer"
           :class="{
-            'tooltip-open': mapStore.selectedPoint === point,
+            'tooltip-open': isPointSelected(point, mapStore.selectedPoint),
           }"
           :data-tip="point.name"
           @mouseenter="mapStore.selectedPoint = point"
@@ -80,7 +80,7 @@ function onDoubleClick(mglEvent: MglEvent<"dblclick">) {
           <Icon
             name="tabler:map-pin-filled"
             size="38"
-            :class="mapStore.selectedPoint === point ? 'text-secondary' : 'text-info' "
+            :class="isPointSelected(point, mapStore.selectedPoint) ? 'text-secondary' : 'text-info' "
           />
         </div>
       </template>
@@ -91,6 +91,15 @@ function onDoubleClick(mglEvent: MglEvent<"dblclick">) {
         <p v-if="point.description">
           {{ point.description }}
         </p>
+        <div class="flex justify-end mt-3">
+          <NuxtLink
+            v-if="point.to"
+            :to="point.to"
+            class="btn btn-sm btn-outline"
+          >
+            {{ point.toLabel }}
+          </NuxtLink>
+        </div>
       </mgl-popup>
     </mgl-marker>
   </mgl-map>

@@ -1,8 +1,10 @@
+import { defineRelations } from "drizzle-orm";
 import { int, real, snakeCase, text, unique } from "drizzle-orm/sqlite-core";
 import { createInsertSchema } from "drizzle-orm/zod";
 import z from "zod";
 
 import { user } from "./auth";
+import { locationLog } from "./location-log";
 
 export const location = snakeCase.table("location", {
   id: int().primaryKey({ autoIncrement: true }),
@@ -32,3 +34,4 @@ export const InsertLocation = createInsertSchema(location, {
   updatedAt: true,
 });
 export type InsertLocation = z.infer<typeof InsertLocation>;
+export type SelectLocation = typeof location.$inferSelect;
