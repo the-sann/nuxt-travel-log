@@ -12,8 +12,43 @@ onMounted(() => {
   if (storedValue !== null) {
     isSidebarOpen.value = storedValue === "true";
   }
+});
+
+effect(() => {
   if (route.path !== "/dashboard") {
     locationsStore.refresh();
+  }
+  if (route.name === "dashboard") {
+    sidebarStore.sidebarTopItems = [
+      {
+        id: "link-dashboard",
+        label: "Locations",
+        href: "/dashboard",
+        icon: "tabler:map",
+      },
+      {
+        id: "link-location-add",
+        label: "Add Location",
+        href: "/dashboard/add",
+        icon: "tabler:circle-plus-filled",
+      },
+    ];
+  }
+  else if (route.name === "dashboard-location-slug") {
+    sidebarStore.sidebarTopItems = [
+      {
+        id: "link-dashboard",
+        label: "View Logs",
+        href: "/dashboard",
+        icon: "tabler:map",
+      },
+      {
+        id: "link-location-add",
+        label: "Add Location Log",
+        href: "/dashboard/add",
+        icon: "tabler:circle-plus-filled",
+      },
+    ];
   }
 });
 
@@ -44,17 +79,15 @@ function toggleSidebar() {
       </div>
       <div class="flex flex-col">
         <sidebar-button
+          v-for="item in sidebarStore.sidebarTopItems"
+          :key="item.id"
           :show-label="isSidebarOpen"
-          label="Locations"
-          icon="tabler:map"
-          href="/dashboard"
+          :label="item.label"
+          :icon="item.icon"
+          :href="item.href"
+          :to="item.to"
         />
-        <sidebar-button
-          :show-label="isSidebarOpen"
-          label="Add Location"
-          icon="tabler:circle-plus-filled"
-          href="/dashboard/add"
-        />
+
         <div v-if=" sidebarStore.loading || sidebarStore.sidebarItems.length" class="divider" />
         <div v-if="sidebarStore.loading" class="flex w-full flex-col gap-4 p-2">
           <div class="skeleton h-4 w-full" />
@@ -68,9 +101,9 @@ function toggleSidebar() {
             :show-label="isSidebarOpen"
             :label="item.label"
             :icon="item.icon"
-            :href="item.href"
-            :icon-color="mapStore.selectedPoint === item.location ? 'text-secondary' : undefined"
-            @mouseenter="mapStore.selectedPoint = item.location || null"
+            :to="item.to"
+            :icon-color="isPointSelected(item.mapPoint, mapStore.selectedPoint) ? 'text-secondary' : undefined"
+            @mouseenter="mapStore.selectedPoint = item.mapPoint || null"
             @mouseleave="mapStore.selectedPoint = null"
           />
         </div>
