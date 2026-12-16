@@ -6,18 +6,19 @@ const sidebarStore = useSidebarStore();
 const locationsStore = useLocationStore();
 const mapStore = useMapStore();
 const route = useRoute();
+const { currentLocation } = storeToRefs(locationsStore);
 
 onMounted(() => {
   const storedValue = localStorage.getItem("isSidebarOpen");
   if (storedValue !== null) {
     isSidebarOpen.value = storedValue === "true";
   }
+  if (route.path !== "/dashboard") {
+    locationsStore.refreshLocations();
+  }
 });
 
 effect(() => {
-  if (route.path !== "/dashboard") {
-    locationsStore.refresh();
-  }
   if (route.name === "dashboard") {
     sidebarStore.sidebarTopItems = [
       {
@@ -37,16 +38,43 @@ effect(() => {
   else if (route.name === "dashboard-location-slug") {
     sidebarStore.sidebarTopItems = [
       {
-        id: "link-dashboard",
-        label: "View Logs",
+        id: "link-back-dashboard",
+        label: "Back to Location",
         href: "/dashboard",
+        icon: "tabler:arrow-left",
+      },
+      {
+        id: "link-location-logs",
+        label: currentLocation.value ? currentLocation.value.name : "View Logs",
+        to: {
+          name: "dashboard-location-slug",
+          params: {
+            slug: route.params.slug,
+          },
+        },
         icon: "tabler:map",
+      },
+      {
+        id: "link-location-edit",
+        label: "Edit Location",
+        to: {
+          name: "dashboard-location-slug-edit",
+          params: {
+            slug: route.params.slug,
+          },
+        },
+        icon: "tabler:edit",
       },
       {
         id: "link-location-add",
         label: "Add Location Log",
-        href: "/dashboard/add",
-        icon: "tabler:circle-plus-filled",
+        to: {
+          name: "dashboard-location-slug-add",
+          params: {
+            slug: currentLocation.value?.slug,
+          },
+        },
+        icon: "tabler:camera-plus",
       },
     ];
   }
