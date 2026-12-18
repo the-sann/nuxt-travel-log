@@ -1,14 +1,29 @@
 <script lang="ts" setup>
 const locationStore = useLocationStore();
-
+const route = useRoute();
+const mapStore = useMapStore();
 const {
   currentLocation: location,
   currentLocationError: error,
   currentLocationStatus: status,
 } = storeToRefs(locationStore);
+watchEffect(() => {
+  if (location.value && status.value !== "pending") {
+    mapStore.mapPoints = [location.value];
+  }
+});
 
 onMounted(() => {
   locationStore.refreshCurrentLocation();
+});
+onUnmounted(() => {
+  location.value = undefined;
+});
+
+onBeforeRouteUpdate((to) => {
+  if (to.name === "dashboard-location-slug") {
+    locationStore.refreshCurrentLocation();
+  }
 });
 </script>
 
@@ -17,7 +32,13 @@ onMounted(() => {
     <div v-if="status === 'pending'">
       <div class="loading" />
     </div>
-    <div v-if="location && status !== 'pending'">
+    <div v-if="error && status !== 'pending'" class="">
+      <div role="alert" class="alert alert-warning">
+        <Icon name="tabler:alert-triangle" />
+        <span>{{ error.statusText }}</span>
+      </div>
+    </div>
+    <div v-if=" route.name === 'dashboard-location-slug' && location && status !== 'pending'">
       <h2 class="tex-xl">
         {{ location.name }}
       </h2>
@@ -35,11 +56,8 @@ onMounted(() => {
         </NuxtLink>
       </div>
     </div>
-    <div v-if="error && status !== 'pending'" class="">
-      <div role="alert" class="alert alert-warning">
-        <Icon name="tabler:alert-triangle" />
-        <span>{{ error.statusText }}</span>
-      </div>
+    <div v-if="route.name !== 'dashboard-location-slug'">
+      <NuxtPage />
     </div>
   </div>
 </template>
