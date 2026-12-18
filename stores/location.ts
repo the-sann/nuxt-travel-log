@@ -2,10 +2,8 @@ import type { SelectLocationWithLogs } from "~/lib/db/schema";
 import type { MapPoint } from "~/lib/types";
 import type { SidebarItem } from "~/stores/sidebar";
 
+import { CURRENT_LOCATION_PAGES, LOCATION_PAGES } from "~/lib/db/constanst";
 import { useSidebarStore } from "~/stores/sidebar";
-
-const listLocationsInsidebar = new Set(["dashboard", "dashboard-add"]);
-const listCurrentLocationsInsidebar = new Set(["dashboard-location-slug", "dashboard-location-slug-edit", "dashboard-location-slug-add"]);
 
 export const useLocationStore = defineStore("useLocationStore", () => {
   const router = useRouter();
@@ -29,7 +27,7 @@ export const useLocationStore = defineStore("useLocationStore", () => {
   const mapStore = useMapStore();
 
   effect(() => {
-    if (locations.value && listLocationsInsidebar.has(router.currentRoute.value.name?.toString() || "")) {
+    if (locations.value && LOCATION_PAGES.has(router.currentRoute.value.name?.toString() || "")) {
       const mapPoints: MapPoint[] = [];
       const sibebarItems: SidebarItem[] = [];
 
@@ -53,12 +51,14 @@ export const useLocationStore = defineStore("useLocationStore", () => {
         mapStore.mapPoints = mapPoints;
       }
     }
-    else if (currentLocation.value && listCurrentLocationsInsidebar.has(router.currentRoute.value.name?.toString() || "")) {
+    else if (CURRENT_LOCATION_PAGES.has(router.currentRoute.value.name?.toString() || "")) {
       sidebarStore.sidebarItems = [];
-      mapStore.mapPoints = [currentLocation.value];
+      if (currentLocation.value && currentLocationStatus.value !== "pending") {
+        mapStore.mapPoints = [currentLocation.value];
+      }
     }
 
-    sidebarStore.loading = locationsStatus.value === "pending";
+    sidebarStore.loading = locationsStatus.value === "pending" || currentLocationStatus.value === "pending";
   });
 
   return {

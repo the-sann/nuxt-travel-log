@@ -4,7 +4,7 @@ import { customAlphabet } from "nanoid";
 import type { InsertLocation } from "../schema";
 
 import db from "..";
-import { location } from "../schema";
+import { location, user } from "../schema";
 
 const nanoid = customAlphabet("1234567890abcdefghijklmnopqrstuvwxyz", 5);
 
@@ -60,4 +60,9 @@ export async function insertLocation(insertable: InsertLocation, slug: string, u
     userId,
   }).returning();
   return created;
+}
+
+export async function updateLocatonBySlug(updates: InsertLocation, slug: string, userId: number) {
+  const [updated] = await db.update(location).set(updates).where(and(eq(location.slug, slug), eq(location.userId, userId))).returning();
+  return updated;
 }
