@@ -6,7 +6,6 @@ import z from "zod";
 import type { SelectLocationLog } from "./location-log";
 
 import { user } from "./auth";
-import { locationLog } from "./location-log";
 
 export const location = snakeCase.table("location", {
   id: int().primaryKey({ autoIncrement: true }),
