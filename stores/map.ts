@@ -1,5 +1,7 @@
 import type { MapPoint } from "~/lib/types";
 
+import { CENTER_PHNOM_PEHNH } from "~/lib/db/constanst";
+
 export const useMapStore = defineStore("useMapStore", () => {
   const mapPoints = ref<MapPoint[]>([]);
   const selectedPoint = ref<MapPoint | null>(null);
