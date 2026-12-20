@@ -2,6 +2,10 @@
 
 Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
 
+## South out to CJ
+
+    view the turtorial here : https://www.youtube.com/watch?v=DK93dqmJJYg
+
 ## Setup
 
 Make sure to install dependencies:
