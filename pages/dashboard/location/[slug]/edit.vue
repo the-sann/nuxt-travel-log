@@ -21,6 +21,7 @@ function onSubmitComplete() {
 <template>
   <location-form
     v-if="locationStore.currentLocationStatus !== 'pending'"
+    :zoom="16"
     :on-submit
     :on-submit-complete
     :initial-values="locationStore.currentLocation"
