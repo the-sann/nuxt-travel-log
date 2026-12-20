@@ -29,11 +29,11 @@ export const useLocationStore = defineStore("useLocationStore", () => {
   effect(() => {
     if (locations.value && LOCATION_PAGES.has(router.currentRoute.value.name?.toString() || "")) {
       const mapPoints: MapPoint[] = [];
-      const sibebarItems: SidebarItem[] = [];
+      const sidebarItems: SidebarItem[] = [];
 
       locations.value.forEach((location) => {
         const mapPoint = createMapPointFromLocation(location);
-        sibebarItems.push({
+        sidebarItems.push({
           id: `location-${location.id}`,
           label: location.name,
           icon: "tabler:map-pin-filled",
@@ -46,15 +46,34 @@ export const useLocationStore = defineStore("useLocationStore", () => {
         mapPoints.push(mapPoint);
       });
       sidebarStore.loading = false;
-      sidebarStore.sidebarItems = sibebarItems;
+      sidebarStore.sidebarItems = sidebarItems;
       if (router.currentRoute.value.path === "/dashboard") {
         mapStore.mapPoints = mapPoints;
       }
     }
     else if (CURRENT_LOCATION_PAGES.has(router.currentRoute.value.name?.toString() || "")) {
-      sidebarStore.sidebarItems = [];
+      const mapPoints: MapPoint[] = [];
+      const sidebarItems: SidebarItem[] = [];
+
+      currentLocation.value?.locationLogs.forEach((log) => {
+        const mapPoint = createMapPointFromLocationLog(log);
+        sidebarItems.push({
+          id: `location-log-${log.id}`,
+          label: log.name,
+          icon: "tabler:map-pin-filled",
+          to: {
+            name: "dashboard-location-slug-id",
+            params: { id: log.id },
+          },
+          mapPoint,
+        });
+        mapPoints.push(mapPoint);
+      });
+      sidebarStore.sidebarItems = sidebarItems;
       if (currentLocation.value && currentLocationStatus.value !== "pending") {
-        mapStore.mapPoints = [currentLocation.value];
+        mapStore.mapPoints = mapPoints.length
+          ? mapPoints
+          : [currentLocation.value];
       }
     }
 
