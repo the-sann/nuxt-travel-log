@@ -7,6 +7,10 @@
 
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
+.location-list{
+  @apply flex flex-nowrap mt-4 gap-2 overflow-auto p-3;
+}
+
 .maplibregl-popup-close-button {
   @apply px-2;
 }

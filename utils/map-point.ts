@@ -1,4 +1,4 @@
-import type { SelectLocation } from "~/lib/db/schema";
+import type { SelectLocation, SelectLocationLog } from "~/lib/db/schema";
 import type { MapPoint } from "~/lib/types";
 
 export function createMapPointFromLocation(location: SelectLocation): MapPoint {
@@ -7,6 +7,17 @@ export function createMapPointFromLocation(location: SelectLocation): MapPoint {
     to: {
       name: "dashboard-location-slug",
       params: { slug: location.slug },
+    },
+    toLabel: "view",
+  };
+}
+
+export function createMapPointFromLocationLog(locationLog: SelectLocationLog) {
+  return {
+    ...locationLog,
+    to: {
+      name: "dashboard-location-slug-id",
+      params: { id: locationLog.id },
     },
     toLabel: "view",
   };
