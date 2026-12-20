@@ -36,7 +36,11 @@ onUnmounted(() => {
         {{ description }}
       </p>
       <div class="flex justify-end gap-2">
-        <button class="btn btn-outline">
+        <button
+          type="button"
+          class="btn btn-outline"
+          @click="emit('onClosed')"
+        >
           Cancel
         </button>
         <button

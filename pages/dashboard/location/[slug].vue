@@ -103,13 +103,13 @@ onBeforeRouteUpdate((to) => {
         <p class="text-sm italic">
           Add location to get start
         </p>
-        <NuxtLink to="/dashboard/add" class="btn btn-primary w-fit">
+        <NuxtLink :to="{ name: 'dashboard-location-slug-add', params: { slug: route.params.slug } }" class="btn btn-primary w-fit">
           <Icon name="tabler:circle-plus-filled" size="24" />
           Add Location Log
         </NuxtLink>
       </div>
     </div>
-    <div v-if="route.name !== 'dashboard-location-slug'">
+    <div v-if="route.name !== 'dashboard-location-slug' && !loading">
       <NuxtPage />
     </div>
     <app-dialog
