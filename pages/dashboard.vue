@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { CURRENT_LOCATION_PAGES, EDIT_PAGES, LOCATION_PAGES } from "~/lib/db/constanst";
+import { CURRENT_LOCATION_LOG_PAGES, CURRENT_LOCATION_PAGES, EDIT_PAGES, LOCATION_PAGES } from "~/lib/db/constanst";
 import { useSidebarStore } from "~/stores/sidebar";
 
 const isSidebarOpen = ref(true);
@@ -9,12 +9,18 @@ const mapStore = useMapStore();
 const route = useRoute();
 const { currentLocation, currentLocationStatus } = storeToRefs(locationsStore);
 
-if (LOCATION_PAGES.has(route.name?.toString() || "")) {
+const routeName = route.name?.toString() || "";
+
+if (LOCATION_PAGES.has(routeName)) {
   await locationsStore.refreshLocations();
 }
-if (CURRENT_LOCATION_PAGES.has(route.name?.toString() || "")) {
+if (CURRENT_LOCATION_PAGES.has(routeName) || CURRENT_LOCATION_LOG_PAGES.has(routeName)) {
   await locationsStore.refreshCurrentLocation();
 }
+if (CURRENT_LOCATION_LOG_PAGES.has(routeName)) {
+  await locationsStore.refreshCurrentLocationLog();
+}
+
 onMounted(() => {
   const storedValue = localStorage.getItem("isSidebarOpen");
   if (storedValue !== null) {
@@ -90,6 +96,47 @@ effect(() => {
             },
           },
           icon: "tabler:camera-plus",
+        },
+      ];
+    }
+  }
+  else if (CURRENT_LOCATION_LOG_PAGES.has(route.name?.toString() || "")) {
+    if (currentLocation.value && currentLocationStatus.value !== "pending") {
+      sidebarStore.sidebarTopItems = [
+        {
+          id: "link-back-location",
+          label: `Back to ${currentLocation.value.name}`,
+          to: {
+            name: "dashboard-location-slug",
+            params: {
+              slug: route.params.slug,
+            },
+          },
+          icon: "tabler:arrow-left",
+        },
+        {
+          id: "link-view-location-log",
+          label: "View Log",
+          to: {
+            name: "dashboard-location-slug-id",
+            params: {
+              slug: route.params.slug,
+              id: route.params.id,
+            },
+          },
+          icon: "tabler:map-pin",
+        },
+        {
+          id: "link-edit-location-log",
+          label: "Edit Log",
+          to: {
+            name: "dashboard-location-slug-id-edit",
+            params: {
+              slug: route.params.slug,
+              id: route.params.id,
+            },
+          },
+          icon: "tabler:edit",
         },
       ];
     }

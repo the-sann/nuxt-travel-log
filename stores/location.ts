@@ -1,23 +1,34 @@
-import type { SelectLocationWithLogs } from "~/lib/db/schema";
+import type { SelectLocationLog, SelectLocationWithLogs } from "~/lib/db/schema";
 import type { MapPoint } from "~/lib/types";
 import type { SidebarItem } from "~/stores/sidebar";
 
-import { CURRENT_LOCATION_PAGES, LOCATION_PAGES } from "~/lib/db/constanst";
+import { CURRENT_LOCATION_LOG_PAGES, CURRENT_LOCATION_PAGES, LOCATION_PAGES } from "~/lib/db/constanst";
 import { useSidebarStore } from "~/stores/sidebar";
 
 export const useLocationStore = defineStore("useLocationStore", () => {
   const router = useRouter();
-
   const { data: locations, status: locationsStatus, refresh: refreshLocations } = useFetch("/api/locations", {
     lazy: true,
   });
   const locationUrlWithSlug = computed(() => `/api/locations/${router.currentRoute.value.params.slug}`);
+  const locationLogUrlWithSlugAndId = computed(() => `/api/locations/${router.currentRoute.value.params.slug}/${router.currentRoute.value.params.id}`);
   const {
     data: currentLocation,
     status: currentLocationStatus,
     error: currentLocationError,
     refresh: refreshCurrentLocation,
   } = useFetch<SelectLocationWithLogs>(locationUrlWithSlug, {
+    lazy: true,
+    immediate: false,
+    watch: false,
+  });
+
+  const {
+    data: currentLocationLog,
+    status: currentLocationLogStatus,
+    error: currentLocationLogError,
+    refresh: refreshCurrentLocationLog,
+  } = useFetch<SelectLocationLog>(locationLogUrlWithSlugAndId, {
     lazy: true,
     immediate: false,
     watch: false,
@@ -76,6 +87,10 @@ export const useLocationStore = defineStore("useLocationStore", () => {
           : [currentLocation.value];
       }
     }
+    else if (currentLocationLog.value && CURRENT_LOCATION_LOG_PAGES.has(router.currentRoute.value.name?.toString() || "")) {
+      sidebarStore.sidebarItems = [];
+      mapStore.mapPoints = [currentLocationLog.value];
+    }
 
     sidebarStore.loading = locationsStatus.value === "pending" || currentLocationStatus.value === "pending";
   });
@@ -88,5 +103,9 @@ export const useLocationStore = defineStore("useLocationStore", () => {
     currentLocationStatus,
     currentLocationError,
     refreshCurrentLocation,
+    currentLocationLog,
+    currentLocationLogStatus,
+    currentLocationLogError,
+    refreshCurrentLocationLog,
   };
 });
