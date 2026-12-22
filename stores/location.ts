@@ -7,11 +7,15 @@ import { useSidebarStore } from "~/stores/sidebar";
 
 export const useLocationStore = defineStore("useLocationStore", () => {
   const router = useRouter();
+
   const { data: locations, status: locationsStatus, refresh: refreshLocations } = useFetch("/api/locations", {
     lazy: true,
   });
   const locationUrlWithSlug = computed(() => `/api/locations/${router.currentRoute.value.params.slug}`);
-  const locationLogUrlWithSlugAndId = computed(() => `/api/locations/${router.currentRoute.value.params.slug}/${router.currentRoute.value.params.id}`);
+  const locationLogUrlWithSlugAndId = computed(
+    () => `/api/locations/${router.currentRoute.value.params.slug}/${router.currentRoute.value.params.id}`,
+  );
+
   const {
     data: currentLocation,
     status: currentLocationStatus,
@@ -74,7 +78,10 @@ export const useLocationStore = defineStore("useLocationStore", () => {
           icon: "tabler:map-pin-filled",
           to: {
             name: "dashboard-location-slug-id",
-            params: { id: log.id },
+            params: {
+              slug: router.currentRoute.value.params.slug,
+              id: log.id,
+            },
           },
           mapPoint,
         });

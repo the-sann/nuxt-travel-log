@@ -13,3 +13,8 @@ export async function insertLocationLog(locationId: number, insertable: InsertLo
   const [inserted] = await db.insert(locationLog).values({ ...insertable, locationId, userId }).returning();
   return inserted;
 }
+
+export async function updateLocationLog(locationLogId: number, updateable: InsertLocationLog, userId: number) {
+  const [updated] = await db.update(locationLog).set({ ...updateable }).where(and(eq(locationLog.id, locationLogId), eq(locationLog.userId, userId))).returning();
+  return updated;
+}
