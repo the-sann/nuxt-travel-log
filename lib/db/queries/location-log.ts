@@ -18,3 +18,8 @@ export async function updateLocationLog(locationLogId: number, updateable: Inser
   const [updated] = await db.update(locationLog).set({ ...updateable }).where(and(eq(locationLog.id, locationLogId), eq(locationLog.userId, userId))).returning();
   return updated;
 }
+
+export async function deleteLocationLog(locationLogId: number, userId: number) {
+  const [deleted] = await db.delete(locationLog).where(and(eq(locationLog.id, locationLogId), eq(locationLog.userId, userId))).returning();
+  return deleted;
+}

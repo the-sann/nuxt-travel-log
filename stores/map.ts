@@ -15,7 +15,7 @@ export const useMapStore = defineStore("useMapStore", () => {
 
     let bounds: InstanceType<typeof LngLatBounds> | null = null;
     const padding = 80;
-    const maxZoom = 14;
+    const maxZoom = 11;
 
     effect(() => {
       const firstPoint = mapPoints.value[0];
@@ -39,7 +39,7 @@ export const useMapStore = defineStore("useMapStore", () => {
       if ((newValue && !oldValue) || newValue?.centerMap) {
         map.map?.flyTo({
           center: [newValue.long, newValue.lat],
-          zoom: newValue.zoom || 12,
+          zoom: newValue.zoom || 8,
           speed: 0.9,
 
         });
