@@ -6,7 +6,7 @@ import createS3Client from "~/utils/create-s3-client";
 import defineAuthenticatedEventHandler from "~/utils/define-authenticated-event-handler";
 import sendZodError from "~/utils/send-zod-error";
 
-const MAX_CONTENT_LENGTH = 1024 * 1024 * 0.5;
+const MAX_CONTENT_LENGTH = 1024 * 1024 * 2;
 const ImageSchema = z.object({
   contentLength: z.number().min(1).max(MAX_CONTENT_LENGTH),
   checksum: z.string(),

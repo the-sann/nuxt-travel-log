@@ -33,7 +33,6 @@ async function uploadImage() {
   errorMessage.value = "";
   const previewImage = new Image();
   previewImage.addEventListener("load", async () => {
-    console.log(previewImage.width, previewImage.height);
     const width = Math.min(1000, previewImage.width);
     const resized = await createImageBitmap(previewImage, {
       resizeWidth: width,
@@ -42,7 +41,7 @@ async function uploadImage() {
     canvas.getContext("bitmaprenderer")?.transferFromImageBitmap(resized);
     const blob = await canvas.convertToBlob({
       type: "image/jpeg",
-      quality: 0.9,
+      quality: 0.8,
     });
     const checksum = await getChecksum(blob);
 
@@ -81,10 +80,10 @@ async function uploadImage() {
     }
     catch (e) {
       if (e instanceof FetchError) {
-        errorMessage.value = (e as FetchError).statusMessage || "unknow error";
+        errorMessage.value = e.data?.statusMessage || e.data?.message || e.statusMessage || e.message;
       }
       else if (e instanceof Error) {
-        errorMessage.value = (e as Error).message;
+        errorMessage.value = e.message;
       }
       else {
         errorMessage.value = "unkown error";
