@@ -99,6 +99,17 @@ function openDialog() {
       <p class="text-sm">
         {{ locationLog.description }}
       </p>
+      <div v-if="!locationLog?.images?.length" class="flex flex-col gap-2 mt-4">
+        <p>Add location log images to get started</p>
+        <NuxtLink
+          :to="{ name: 'dashboard-location-slug-id-images', params: { slug: route.params.slug, id: route.params.id } }"
+          class="btn btn-primary w-fit"
+        >
+          <Icon name="tabler:circle-plus-filled" size="24" />
+          Add Location Log Images
+        </NuxtLink>
+      </div>
+      <image-list :images="locationLog?.images" />
     </div>
     <div v-else>
       <nuxt-page />

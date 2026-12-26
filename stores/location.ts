@@ -1,4 +1,4 @@
-import type { SelectLocationLog, SelectLocationWithLogs } from "~/lib/db/schema";
+import type { SelectLocationLogWithImages, SelectLocationWithLogs } from "~/lib/db/schema";
 import type { MapPoint } from "~/lib/types";
 import type { SidebarItem } from "~/stores/sidebar";
 
@@ -32,7 +32,7 @@ export const useLocationStore = defineStore("useLocationStore", () => {
     status: currentLocationLogStatus,
     error: currentLocationLogError,
     refresh: refreshCurrentLocationLog,
-  } = useFetch<SelectLocationLog>(locationLogUrlWithSlugAndId, {
+  } = useFetch<SelectLocationLogWithImages>(locationLogUrlWithSlugAndId, {
     lazy: true,
     immediate: false,
     watch: false,

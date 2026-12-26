@@ -4,7 +4,7 @@ import { customAlphabet } from "nanoid";
 import type { InsertLocation } from "../schema";
 
 import db from "..";
-import { location, user } from "../schema";
+import { location } from "../schema";
 
 const nanoid = customAlphabet("1234567890abcdefghijklmnopqrstuvwxyz", 5);
 

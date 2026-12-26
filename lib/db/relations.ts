@@ -19,4 +19,11 @@ export const relations = defineRelations(schema, r => ({
       to: r.locationLogImage.locationLogId,
     }),
   },
+  locationLogImage: {
+    locationLog: r.one.locationLog({
+      from: r.locationLogImage.locationLogId,
+      to: r.locationLog.id,
+    }),
+  },
+
 }));

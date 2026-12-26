@@ -27,5 +27,6 @@ export default defineAuthenticatedEventHandler(async (event) => {
       statusMessage: "Location not found",
     }));
   }
+
   return locationLog;
 });

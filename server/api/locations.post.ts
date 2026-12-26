@@ -1,11 +1,10 @@
 import type { DrizzleError } from "drizzle-orm";
 
-import slugify from "slug";
-
 import { findLocationByName, findUniqueSlug, insertLocation } from "~/lib/db/queries/location";
 import { InsertLocation } from "~/lib/db/schema";
 import defineAuthenticatedEventHandler from "~/utils/define-authenticated-event-handler";
 import sendZodError from "~/utils/send-zod-error";
+import toBaseSlug from "~/utils/to-base-slug";
 
 export default defineAuthenticatedEventHandler(async (event) => {
   const result = await readValidatedBody(event, InsertLocation.safeParse);
@@ -23,7 +22,7 @@ export default defineAuthenticatedEventHandler(async (event) => {
     }));
   }
 
-  const slug = await findUniqueSlug(slugify(result.data.name));
+  const slug = await findUniqueSlug(toBaseSlug(result.data.name));
 
   try {
     return insertLocation(result.data, slug, event.context.user.id);

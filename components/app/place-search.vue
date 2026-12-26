@@ -5,7 +5,7 @@ import { toTypedSchema } from "@vee-validate/zod";
 
 import type { NoinatimResult } from "~/lib/types";
 
-import { SearchSchema } from "~/lib/zod-schema";
+import { SearchSchema } from "~/lib/zod-schemas";
 
 import getFetchErrorMessage from "../../utils/get-fetch-error-message";
 

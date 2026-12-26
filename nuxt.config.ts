@@ -1,5 +1,6 @@
-import "./lib/env";
 import tailwindcss from "@tailwindcss/vite";
+
+import env from "./lib/env";
 
 export default defineNuxtConfig({
   modules: [
@@ -13,6 +14,11 @@ export default defineNuxtConfig({
   ],
   compatibilityDate: "2025-07-15",
   css: ["~/assets/css/main.css"],
+  runtimeConfig: {
+    public: {
+      s3BucketUrl: env.S3_BUCKET_URL,
+    },
+  },
   devtools: { enabled: true },
   vite: {
     plugins: [
@@ -22,6 +28,11 @@ export default defineNuxtConfig({
       include: [
         "maplibre-gl",
       ],
+    },
+    server: {
+      watch: {
+        ignored: ["./docker-data/*"],
+      },
     },
   },
   colorMode: {
