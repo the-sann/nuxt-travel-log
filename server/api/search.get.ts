@@ -1,6 +1,6 @@
 import type { NoinatimResult } from "~/lib/types";
 
-import { SearchSchema } from "~/lib/zod-schema";
+import { SearchSchema } from "~/lib/zod-schemas";
 import defineAuthenticatedEventHandler from "~/utils/define-authenticated-event-handler";
 import sendZodError from "~/utils/send-zod-error";
 

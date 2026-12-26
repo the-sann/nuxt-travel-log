@@ -3,10 +3,9 @@ import type z from "zod";
 import { int, real, snakeCase, text, unique } from "drizzle-orm/sqlite-core";
 import { createInsertSchema } from "drizzle-orm/zod";
 
-import { DescriptionSchema, LatSchema, LongSchema, NameSchema } from "~/lib/zod-schema";
-
 import type { SelectLocationLog } from "./location-log";
 
+import { DescriptionSchema, LatSchema, LongSchema, NameSchema } from "../../zod-schemas";
 import { user } from "./auth";
 
 export const location = snakeCase.table("location", {

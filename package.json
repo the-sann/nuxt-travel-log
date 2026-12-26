@@ -12,6 +12,8 @@
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1197.0",
+    "@aws-sdk/s3-presigned-post": "^3.1197.0",
     "@better-auth/drizzle-adapter": "^1.7.29",
     "@indoorequal/vue-maplibre-gl": "^9.0.1",
     "@libsql/client": "^0.18.0",
