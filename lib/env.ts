@@ -16,6 +16,7 @@ const EnvSchema = z.object({
   S3_REGION: z.string(),
   S3_BUCKET: z.string(),
   S3_BUCKET_URL: z.string(),
+  NUXT_CSURF_ENCRYPT_SECRET: z.string(),
 });
 
 export type EnvSchema = z.infer<typeof EnvSchema>;

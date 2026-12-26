@@ -12,6 +12,9 @@ export default defineNuxtConfig({
     "nuxt-csurf",
     "nuxt-maplibre",
   ],
+  csurf: {
+    encryptSecret: env.NUXT_CSURF_ENCRYPT_SECRET,
+  },
   compatibilityDate: "2025-07-15",
   css: ["~/assets/css/main.css"],
   runtimeConfig: {
