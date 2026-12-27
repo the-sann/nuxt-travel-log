@@ -8,6 +8,12 @@ Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduct
 
 ## Setup
 
+Create a `.env` file and update with your value
+
+```sh
+cp .env.example .env
+```
+
 Make sure to install dependencies:
 
 ```bash

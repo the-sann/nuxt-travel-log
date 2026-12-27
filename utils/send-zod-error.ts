@@ -7,9 +7,9 @@ export default function sendZodError(event: H3Event, error: ZodError) {
     errors[issue.path.join("")] = issue.message;
     return errors;
   }, {} as Record<string, string>);
-  return sendError(event, createError({
+   throw createError({
     statusCode: 422,
     statusMessage,
     data,
-  }));
+  });
 }

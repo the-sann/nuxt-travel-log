@@ -20,18 +20,18 @@ export default defineAuthenticatedEventHandler(defineCachedEventHandler (async (
 
     });
     if (!response.ok) {
-      return sendError(event, createError({
+      throw createError({
         statusCode: 504,
         statusMessage: "Unable to reach search API engine",
-      }));
+      });
     }
     return await response.json() as NoinatimResult[];
   }
   catch {
-    return sendError(event, createError({
+    throw createError({
       statusCode: 504,
       statusMessage: "Unable to reach search API engine",
-    }));
+    });
   }
 }, {
   maxAge: 60 * 60 * 24,
