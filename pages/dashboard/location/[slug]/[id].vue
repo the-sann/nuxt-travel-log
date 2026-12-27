@@ -53,9 +53,6 @@ function openDialog() {
 
 <template>
   <div class="page-content-top">
-    <div v-if="loading">
-      <div class="loading" />
-    </div>
     <div v-if="errorMessage && !loading" class="">
       <div role="alert" class="alert alert-warning">
         <Icon name="tabler:alert-triangle" />
@@ -110,6 +107,9 @@ function openDialog() {
         </NuxtLink>
       </div>
       <image-list :images="locationLog?.images" />
+    </div>
+    <div v-if="loading">
+      <div class="loading" />
     </div>
     <div v-else>
       <nuxt-page />

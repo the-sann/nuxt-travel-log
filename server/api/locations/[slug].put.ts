@@ -13,11 +13,11 @@ export default defineAuthenticatedEventHandler(async (event) => {
 
   const [existingLocation] = await findLocationByName(result.data, event.context.user.id);
   if (existingLocation && existingLocation.slug !== slug) {
-    return sendError(event, createError({
+    throw createError({
       statusCode: 409,
       statusMessage: "A location on that name already exist",
 
-    }));
+    });
   }
 
   return updateLocatonBySlug(result.data, slug, event.context.user.id);

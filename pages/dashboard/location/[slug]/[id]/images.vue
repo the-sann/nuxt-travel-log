@@ -1,10 +1,16 @@
 <script setup lang="ts">
 import { FetchError } from "ofetch";
 
+import type { SelectLocationLogImage } from "~/lib/db/schema";
+
 const image = ref<File | null>(null);
 const previewUrl = ref<string | undefined>(undefined);
 const locationStore = useLocationStore();
 const loading = ref(false);
+const isOpen = ref(false);
+const deletingImage = ref<SelectLocationLogImage | null>(null);
+const isDeleting = ref(false);
+
 const imageInput = useTemplateRef("imageInput");
 const { $csrfFetch } = useNuxtApp();
 const route = useRoute();
@@ -21,6 +27,32 @@ function selectImage(event: Event) {
   }
 }
 
+function deleteImage(image: SelectLocationLogImage) {
+  deletingImage.value = image;
+  isOpen.value = true;
+}
+
+function onDialogClose() {
+  deletingImage.value = null;
+  isOpen.value = false;
+}
+async function confirmDelete() {
+  if (!deletingImage.value)
+    return;
+  isOpen.value = false;
+  try {
+    isDeleting.value = true;
+    errorMessage.value = "";
+    await $fetch(`/api/locations/${route.params.slug}/${route.params.id}/image/${deletingImage.value.id}`, { method: "DELETE" });
+    await locationStore.refreshCurrentLocationLog();
+  }
+  catch (e) {
+    const error = e as FetchError;
+    errorMessage.value = getFetchErrorMessage(error);
+  }
+  isDeleting.value = false;
+  deletingImage.value = null;
+}
 async function getChecksum(blob: Blob) {
   const arrayBuffer = await blob.arrayBuffer();
   const hashBuffer = await crypto.subtle.digest("SHA-256", arrayBuffer);
@@ -33,7 +65,6 @@ async function uploadImage() {
   errorMessage.value = "";
   const previewImage = new Image();
   previewImage.addEventListener("load", async () => {
-    console.log(previewImage.width, previewImage.height);
     const width = Math.min(1000, previewImage.width);
     const resized = await createImageBitmap(previewImage, {
       resizeWidth: width,
@@ -138,7 +169,32 @@ async function uploadImage() {
       </div>
       <image-list
         :images="locationLog?.images || []"
-      />
+      >
+        <template #default="{ image: item }">
+          <button
+            :disabled="deletingImage === item && isDeleting"
+            class="btn btn-error btn-xs"
+            @click="deleteImage(item)"
+          >
+            <div v-if="deletingImage === item && isDeleting" class="loading loading-xs" />
+            <Icon
+              v-else
+              name="tabler:trash-x-filled"
+              size="18"
+            />
+            Delete
+          </button>
+        </template>
+      </image-list>
     </div>
+    <app-dialog
+      :is-open="isOpen"
+      title="Are you sure?"
+      confirm-lable="I am sure"
+      confirm-class="btn-warning"
+      description="Deleting this location log cannot be undone. Delete this location log ?"
+      @on-closed="onDialogClose"
+      @on-confirmed="confirmDelete"
+    />
   </div>
 </template>

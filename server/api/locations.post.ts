@@ -15,11 +15,11 @@ export default defineAuthenticatedEventHandler(async (event) => {
 
   const [existingLocation] = await findLocationByName(result.data, event.context.user.id);
   if (existingLocation) {
-    return sendError(event, createError({
+    throw createError({
       statusCode: 409,
       statusMessage: "A location on that name already exist",
 
-    }));
+    });
   }
 
   const slug = await findUniqueSlug(toBaseSlug(result.data.name));
@@ -30,10 +30,10 @@ export default defineAuthenticatedEventHandler(async (event) => {
   catch (e) {
     const error = e as DrizzleError;
     if (error.message?.includes("UNIQUE constraint failed: location.slug")) {
-      return sendError(event, createError({
+      throw createError({
         statusCode: 409,
         statusMessage: "Slug must be unique",
-      }));
+      });
     }
     throw error;
   }
