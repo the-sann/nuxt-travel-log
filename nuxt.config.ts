@@ -11,6 +11,7 @@ export default defineNuxtConfig({
     "@vee-validate/nuxt",
     "nuxt-csurf",
     "nuxt-maplibre",
+    "nuxt-easy-lightbox",
   ],
   csurf: {
     encryptSecret: env.NUXT_CSURF_ENCRYPT_SECRET,
