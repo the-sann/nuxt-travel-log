@@ -1,9 +1,9 @@
 {
   "version": "7",
   "dialect": "sqlite",
-  "id": "0880e6a2-29e1-4be9-a0da-44f886e42547",
+  "id": "2c637359-9c0d-4f9d-b2be-9d446dcd3396",
   "prevIds": [
-    "232cd3de-eeb7-4017-b756-8876528cc073"
+    "00000000-0000-0000-0000-000000000000"
   ],
   "ddl": [
     {
@@ -708,7 +708,7 @@
     },
     {
       "table": "location",
-      "name": "fk_location_userId_user_id_fk",
+      "name": "fk_location_user_id_user_id_fk",
       "columns": [
         "user_id"
       ],
@@ -723,7 +723,7 @@
     },
     {
       "table": "locationLog",
-      "name": "fk_locationLog_locationId_location_id_fk",
+      "name": "fk_locationLog_location_id_location_id_fk",
       "columns": [
         "location_id"
       ],
@@ -732,7 +732,7 @@
         "id"
       ],
       "onUpdate": "NO ACTION",
-      "onDelete": "NO ACTION",
+      "onDelete": "CASCADE",
       "nameExplicit": false,
       "entityType": "fks"
     },
@@ -843,6 +843,16 @@
       ],
       "nameExplicit": false,
       "entityType": "pks"
+    },
+    {
+      "table": "location",
+      "name": "location_name_user_id_unique",
+      "columns": [
+        "name",
+        "user_id"
+      ],
+      "nameExplicit": false,
+      "entityType": "uniques"
     },
     {
       "table": "session",
